@@ -1,0 +1,48 @@
+# «Сәнел» — сайт ясли-детского сада
+
+Одностраничный сайт (KZ / RU) на Next.js + TypeScript + Tailwind CSS + Framer Motion. Статический экспорт, backend не нужен.
+
+## Запуск
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # статическая сборка в папку out/
+npm run typecheck
+```
+
+## Где что менять
+
+| Что | Файл |
+|---|---|
+| Телефон, WhatsApp, Instagram, режим работы, ссылка 2GIS, адрес сайта | `src/config/site.ts` |
+| **Ссылка на документы** (пока пустая → показывается «скоро появится») | `src/config/documents.ts` |
+| Все тексты KZ / RU | `src/i18n/translations.ts` |
+| Иллюстрации | `public/images/` (список размеров — `src/data/images.ts`) |
+
+Язык по умолчанию — казахский. Выбор пользователя сохраняется в `localStorage` (`sanel-lang`). Автоопределения по браузеру нет.
+
+## Галерея
+
+Положите фото (`.jpg .jpeg .png .webp .avif .gif`) и видео (`.mp4 .webm .mov .m4v`) в `public/gallery/` и пересоберите сайт.
+Файлы показываются по имени (`01.jpg`, `02.jpg`, `03.mp4` …). Пока папка пуста — выводится заглушка «Фотографии скоро появятся».
+Рекомендуется заранее уменьшить фото до ~1600 px по длинной стороне и сохранить в WebP/JPEG (≈200–400 KB).
+
+## Публикация
+
+### Vercel
+Импортируйте репозиторий — настройки уже в `vercel.json`. Переменные окружения не нужны.
+Собственный домен: Vercel → Project → Settings → Domains. Затем укажите адрес в `NEXT_PUBLIC_SITE_URL` (для SEO).
+
+### GitHub Pages
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Пуш в `main` запускает `.github/workflows/deploy.yml`.
+3. Сайт `https://<user>.github.io/<repo>/` — base path подставляется автоматически.
+
+Собственный домен на GitHub Pages: добавьте файл `public/CNAME` с доменом (например `sanel.kz`),
+в Settings → Secrets and variables → Actions → Variables создайте `CUSTOM_DOMAIN` = `true` и `SITE_URL` = `https://sanel.kz`.
+
+## Изображения
+
+Все иллюстрации и фото — CC0 (общественное достояние), скачаны локально. Подробности — `CREDITS.md`.
+Фото блюд — иллюстративные, не являются фотографиями «Сәнел». Реальные фото сада добавляются в галерею.
