@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts (see layout.tsx) */
+:root {
+  --font-nunito: "Nunito Variable", "Nunito";
+  --font-comfortaa: "Comfortaa Variable", "Comfortaa";
+}
+
 @theme {
   --color-pink: #ff91b8;
   --color-pink-soft: #ffe6f0;

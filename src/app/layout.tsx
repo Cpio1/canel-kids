@@ -1,23 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Comfortaa, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import { SITE } from "@/config/site";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
-import "./globals.css";
 
-// Both fonts include the Cyrillic-ext subset: Ә Ғ Қ Ң Ө Ұ Ү Һ І render correctly.
-const nunito = Nunito({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "600", "700", "800", "900"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-const comfortaa = Comfortaa({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["500", "700"],
-  variable: "--font-comfortaa",
-  display: "swap",
-});
+// Self-hosted fonts (Fontsource, variable weights) — no Google Fonts request at build time.
+// Both include the cyrillic-ext subset: Ә Ғ Қ Ң Ө Ұ Ү Һ І render correctly.
+// CSS variables --font-nunito / --font-comfortaa are defined in globals.css.
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource-variable/comfortaa/wght.css";
+import "./globals.css";
 
 const title = "«Сәнел» бөбекжай балабақшасы — Ясли-детский сад «Сәнел» | Түрген";
 const description =
@@ -65,7 +56,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="kk" className={`${nunito.variable} ${comfortaa.variable}`} style={{ colorScheme: "light" }}>
+    <html lang="kk" style={{ colorScheme: "light" }}>
       <body>
         <LanguageProvider>
           {children}
