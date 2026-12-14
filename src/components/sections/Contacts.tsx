@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
 import { Reveal } from "../decor/Reveal";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { InstagramIcon, WhatsAppIcon } from "../ui/BrandIcons";
 import { CandyButton } from "../ui/CandyButton";
@@ -36,8 +37,12 @@ function StoryMap() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${t.contacts.twoGis}: ${t.contacts.address}`}
-      className="group relative block h-full min-h-[clamp(220px,32svh,320px)] overflow-hidden rounded-[2.2rem_3rem_2.4rem_3.2rem] bg-[#DDF5EA] ring-[6px] ring-white shadow-candy lg:min-h-0"
+      className="group relative block h-full min-h-[clamp(300px,44svh,360px)] lg:min-h-0"
+      style={{ filter: "drop-shadow(0 8px 0 rgba(73,54,93,0.1)) drop-shadow(0 16px 20px rgba(73,54,93,0.2))" }}
     >
+      {/* Wavy "stamp" frame around the illustrated map */}
+      <span aria-hidden className="mask-wavy absolute inset-0 bg-white" />
+      <span className="mask-blob-photo absolute inset-[clamp(10px,1.4vw,16px)] overflow-hidden bg-[#DDF5EA]">
       <svg aria-hidden viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         <rect width="600" height="460" fill="#DDF5EA" />
         <path d="M-20 360 C 120 300, 200 420, 340 350 S 560 280, 640 330" stroke="#BFE6F7" strokeWidth="46" fill="none" strokeLinecap="round" />
@@ -57,18 +62,18 @@ function StoryMap() {
         ))}
       </svg>
 
-      <Float kind="sway" className="absolute left-[4%] top-[6%] w-[14%]" duration={8}>
+      <Float kind="sway" className="absolute left-[14%] top-[14%] w-[12%]" duration={8}>
         <Illo name="tree" className="w-full" />
       </Float>
-      <Float kind="sway" className="absolute bottom-[6%] right-[4%] w-[11%]" duration={9} delay={1}>
+      <Float kind="sway" className="absolute bottom-[10%] right-[11%] w-[10%]" duration={9} delay={1}>
         <Illo name="tree-2" className="w-full" />
       </Float>
-      <Float kind="sway" className="absolute right-[6%] top-[6%] w-[14%]" duration={7}>
+      <Float kind="sway" className="absolute right-[11%] top-[10%] w-[13%]" duration={7}>
         <Illo name="elephant-blue" className="w-full" />
       </Float>
 
       {/* Pin */}
-      <div className="absolute left-1/2 top-[52%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+      <div className="absolute left-1/2 top-[47%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
         <motion.span
           className="relative mb-2 whitespace-nowrap rounded-full bg-plum px-4 py-1.5 text-sm font-extrabold text-white shadow-soft"
           animate={{ y: [0, -6, 0] }}
@@ -86,8 +91,9 @@ function StoryMap() {
         <span className="mt-2 rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold text-plum-soft">{t.contacts.mapVillage}</span>
       </div>
 
-      <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-plum shadow-[0_4px_0_0_#A8E6CF] transition-transform group-hover:-translate-y-0.5">
+      <span className="absolute bottom-[9%] left-[11%] inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs sm:bottom-[12%] sm:left-[13%] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm font-extrabold text-plum shadow-[0_4px_0_0_#A8E6CF] transition-transform group-hover:-translate-y-0.5">
         <MapPinned className="h-4.5 w-4.5 text-mint-deep" /> 2GIS
+      </span>
       </span>
     </a>
   );
@@ -96,12 +102,19 @@ function StoryMap() {
 export function Contacts() {
   const { t } = useLang();
   return (
-    <section id="contacts" className="screen relative flex items-center overflow-hidden bg-mint-soft pb-[clamp(4rem,9vh,6rem)] pt-[clamp(3rem,7vh,5rem)]">
+    <section id="contacts" className="screen relative flex items-center overflow-hidden bg-mint-soft pb-[clamp(3rem,6vh,4.5rem)] pt-[clamp(2.5rem,6vh,4.5rem)]">
       <Sparkles
         items={[
           { x: "4%", y: "10%", s: 16, c: "#FF91B8" },
           { x: "50%", y: "4%", s: 14, c: "#FFD447" },
           { x: "96%", y: "40%", s: 18, c: "#BDA2F5" },
+        ]}
+      />
+      <Shapes
+        items={[
+          { kind: "halfsun", color: "#FFD3B6", right: "3%", y: "4%", size: 96, opacity: 0.55, desktopOnly: true },
+          { kind: "heart", color: "#FFC4D9", x: "40%", y: "8%", size: 34, rotate: -10, opacity: 0.55, desktopOnly: true },
+          { kind: "dots", color: "#A8E6CF", x: "2%", y: "38%", size: 60, opacity: 0.7 },
         ]}
       />
       <Float kind="sway" className="absolute bottom-[8%] left-[1%] hidden w-[clamp(60px,5vw,90px)] xl:block" duration={8}>
@@ -115,7 +128,16 @@ export function Contacts() {
 
         <div className="mt-[clamp(1rem,3vh,2rem)] grid gap-[clamp(1rem,2.5vw,2.5rem)] lg:grid-cols-[1fr_1.05fr]">
           <Reveal className="relative">
-            <div className="relative rounded-[2.6rem_2rem_2.8rem_2.2rem] bg-white p-[clamp(1.1rem,2.4vw,2rem)] shadow-candy">
+            <div className="relative rounded-[3rem_2rem_3.4rem_2.2rem/2.4rem_3rem_2rem_3.2rem] bg-white p-[clamp(1.1rem,2.4vw,2rem)] pt-[clamp(1.6rem,3vw,2.4rem)] shadow-candy">
+              {/* Bunting: little colourful flags along the top edge */}
+              <svg aria-hidden viewBox="0 0 220 26" className="pointer-events-none absolute left-[8%] top-1.5 h-[clamp(14px,1.6vw,20px)] w-[clamp(150px,40%,240px)]">
+                <path d="M2 4 Q110 16 218 4" fill="none" stroke="#E8DCEF" strokeWidth="2" />
+                {["#FF91B8", "#FFE58F", "#A8E6CF", "#BDA2F5", "#FFD3B6", "#FF91B8", "#FFE58F"].map((c, i) => {
+                  const x = 14 + i * 30;
+                  const y = 4 + 12 * (1 - ((x - 110) / 108) ** 2);
+                  return <path key={i} d={`M${x - 9} ${y} L${x + 9} ${y} L${x} ${y + 14}Z`} fill={c} />;
+                })}
+              </svg>
               <Illo name="kids-stick" className="absolute bottom-[calc(100%-0.75rem)] right-4 hidden h-[clamp(3rem,5vw,4.25rem)] w-auto sm:block" />
               <p className="pill-wobbly inline-block bg-pink-soft px-4 py-2 font-display text-[clamp(1rem,0.9rem+0.5vw,1.3rem)] font-bold text-plum">{t.contacts.orgName}</p>
               <ul className="mt-[clamp(1rem,2.4vh,1.5rem)] space-y-[clamp(0.7rem,1.8vh,1.1rem)]">
@@ -155,7 +177,7 @@ export function Contacts() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12} className="relative min-h-[clamp(220px,32svh,320px)]">
+          <Reveal delay={0.12} className="relative min-h-[clamp(300px,44svh,360px)] lg:min-h-[clamp(220px,32svh,320px)]">
             <StoryMap />
           </Reveal>
         </div>

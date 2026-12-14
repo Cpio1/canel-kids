@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { DriftingClouds } from "../decor/Cloud";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles, SparkStar } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { SectionTitle } from "../ui/SectionTitle";
@@ -15,11 +16,11 @@ import type { ImgKey } from "@/data/images";
 type House = { img: ImgKey; color: string; deep: string; blob: string; lift: string; width: string };
 
 const HOUSES: House[] = [
-  { img: "house-1", color: "#FFD3B6", deep: "#FF9F68", blob: "blob-1", lift: "lg:mb-10", width: "w-[88%]" },
-  { img: "house-2", color: "#FFC4D9", deep: "#F0699C", blob: "blob-3", lift: "lg:mb-24", width: "w-[62%]" },
-  { img: "house-3", color: "#FFE58F", deep: "#E8AE10", blob: "blob-2", lift: "lg:mb-4", width: "w-[86%]" },
-  { img: "house-4", color: "#D9C9FA", deep: "#8F6EE0", blob: "blob-4", lift: "lg:mb-20", width: "w-[84%]" },
-  { img: "house-5", color: "#BDF0DC", deep: "#4FBF97", blob: "blob-1", lift: "lg:mb-8", width: "w-[88%]" },
+  { img: "house-1", color: "#FFD3B6", deep: "#FF9F68", blob: "mask-cloud", lift: "lg:mb-10", width: "w-[88%]" },
+  { img: "house-2", color: "#FFC4D9", deep: "#F0699C", blob: "shape-arch", lift: "lg:mb-24", width: "w-[62%]" },
+  { img: "house-3", color: "#FFE58F", deep: "#E8AE10", blob: "mask-sun", lift: "lg:mb-4", width: "w-[86%]" },
+  { img: "house-4", color: "#D9C9FA", deep: "#8F6EE0", blob: "shape-drop-r", lift: "lg:mb-20", width: "w-[84%]" },
+  { img: "house-5", color: "#BDF0DC", deep: "#4FBF97", blob: "mask-flower", lift: "lg:mb-8", width: "w-[88%]" },
 ];
 
 function HouseCard({ h, name, index }: { h: House; name: string; index: number }) {
@@ -107,6 +108,13 @@ export function Groups() {
   return (
     <section id="groups" className="screen relative flex flex-col justify-center overflow-hidden bg-lilac-soft py-[clamp(3rem,7vh,5rem)]">
       <DriftingClouds count={3} top={["6%", "18%", "40%"]} />
+      <Shapes
+        items={[
+          { kind: "flower", color: "#FFE58F", x: "44%", y: "5%", size: 58, rotate: 20, opacity: 0.55, desktopOnly: true },
+          { kind: "heart", color: "#FFC4D9", x: "3%", y: "34%", size: 38, rotate: -12, opacity: 0.6 },
+          { kind: "squiggle", color: "#4FBF97", right: "14%", y: "30%", size: 80, opacity: 0.35, desktopOnly: true },
+        ]}
+      />
       <Sparkles
         items={[
           { x: "8%", y: "14%", s: 18, c: "#FF91B8" },

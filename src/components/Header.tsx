@@ -179,7 +179,7 @@ export function Header() {
               transition={{ type: "spring", stiffness: 380, damping: 30 }}
             >
               <div aria-hidden className="dots-bg pointer-events-none absolute inset-0 rounded-[2rem] opacity-60" />
-              <Illo name="balloons-2" className="pointer-events-none absolute -right-1 top-3 w-14 rotate-6 opacity-90" />
+              <Illo name="balloons-2" className="pointer-events-none absolute right-3 top-3 w-11 rotate-6 opacity-90" />
               <Illo name="bunny" className="pointer-events-none absolute bottom-24 right-4 w-16" />
               <nav aria-label="Mobile" className="relative">
                 <ul className="flex flex-col gap-1.5 pr-16">

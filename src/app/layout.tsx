@@ -56,7 +56,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="kk" style={{ colorScheme: "light" }}>
+    <html lang="kk" style={{ colorScheme: "only light" }}>
       <body>
         <LanguageProvider>
           {children}

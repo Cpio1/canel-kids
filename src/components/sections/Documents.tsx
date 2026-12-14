@@ -6,6 +6,7 @@ import { Cloud } from "../decor/Cloud";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
 import { Reveal } from "../decor/Reveal";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { CandyButton } from "../ui/CandyButton";
@@ -26,6 +27,13 @@ export function Documents() {
           { x: "10%", y: "12%", s: 16, c: "#FF91B8" },
           { x: "52%", y: "84%", s: 18, c: "#BDA2F5" },
           { x: "90%", y: "20%", s: 14, c: "#4FBF97" },
+        ]}
+      />
+      <Shapes
+        items={[
+          { kind: "squiggle", color: "#FF91B8", right: "6%", y: "12%", size: 90, rotate: -6, opacity: 0.4, desktopOnly: true },
+          { kind: "drop", color: "#BDA2F5", x: "4%", bottom: "14%", size: 36, rotate: 24, opacity: 0.45 },
+          { kind: "ring", color: "#F2B91F", right: "16%", bottom: "8%", size: 76, opacity: 0.45, desktopOnly: true },
         ]}
       />
       <Float className="absolute left-[38%] top-[6%] hidden w-[130px] lg:block" duration={11}>
@@ -73,7 +81,8 @@ export function Documents() {
 
         {/* Illustration: folder, books, clouds */}
         <Reveal scale={0.85} className="relative order-2 mx-auto aspect-[1.15/1] w-full max-w-[min(88vw,32svh*1.15)] sm:max-w-[min(70vw,40svh*1.15)] lg:order-1 lg:max-w-[min(100%,calc((100dvh-var(--header-h)-10rem)*1.15))]">
-          <div aria-hidden className="blob-3 absolute inset-[8%_6%_6%_6%] bg-gradient-to-br from-white to-[#FFEFB3] shadow-[inset_0_-12px_0_rgba(255,229,143,0.6)]" />
+          <div aria-hidden className="shape-arch absolute inset-[4%_14%_6%_14%] bg-gradient-to-b from-white to-[#FFEFB3] shadow-[inset_0_-12px_0_rgba(255,229,143,0.6),0_14px_30px_-18px_rgba(232,174,16,0.6)]" />
+          <div aria-hidden className="shape-arch absolute inset-[1%_10%_3%_10%] border-[3px] border-dotted border-[#F2B91F]/50" />
           <Float className="absolute left-[-2%] top-[4%] w-[30%]" duration={10} distance={8}>
             <Cloud className="w-full" />
           </Float>

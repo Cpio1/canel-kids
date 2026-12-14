@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode is permanently disabled: `dark:` utilities can never match
+   (no prefers-color-scheme switching). The site always stays light. */
+@custom-variant dark (&:where(.__never-dark, .__never-dark *));
+
 /* Self-hosted fonts (see layout.tsx) */
 :root {
   --font-nunito: "Nunito Variable", "Nunito";
@@ -35,7 +39,9 @@
 /* ---------- Base ---------- */
 :root {
   --header-h: 60px;
-  color-scheme: light only; /* forced light theme regardless of OS setting */
+  /* Forced light theme regardless of OS setting; "only" also blocks
+     Chrome/Android automatic dark mode. */
+  color-scheme: only light;
 }
 @media (min-width: 1024px) {
   :root {
@@ -58,7 +64,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
-/* The sticky header offset for anchor links is handled by scroll-padding-top on <html>. */
+/* Anchor offset under the fixed header is handled by scroll-padding-top on <html>
+   (hash links and scrollIntoView, Chrome & Safari). */
 img {
   user-select: none;
   -webkit-user-drag: none;
@@ -99,6 +106,51 @@ img {
 .blob-3 { border-radius: 58% 42% 38% 62% / 42% 55% 45% 58%; }
 .blob-4 { border-radius: 30% 70% 46% 54% / 62% 38% 62% 38%; }
 .pill-wobbly { border-radius: 2.2rem 1.6rem 2.4rem 1.4rem / 1.6rem 2.4rem 1.4rem 2.2rem; }
+
+/* Simple CSS-only organic outlines */
+.shape-drop { border-radius: 50% 50% 50% 12% / 50% 50% 50% 12%; }
+.shape-drop-r { border-radius: 50% 50% 12% 50% / 50% 50% 12% 50%; }
+.shape-arch { border-radius: 999px 999px 1.6rem 1.6rem / 999px 999px 1.6rem 1.6rem; }
+.shape-egg { border-radius: 50% 50% 46% 54% / 60% 60% 40% 40%; }
+.shape-leaf { border-radius: 70% 8% 70% 8%; }
+
+/* SVG-mask shapes (cloud, flower, sun, wavy frame). Shadows must be applied
+   with `filter: drop-shadow()` on a parent, since masks clip box-shadow. */
+.mask-cloud,
+.mask-flower,
+.mask-sun,
+.mask-wavy,
+.mask-blob-photo {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.mask-cloud {
+  --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M18 97A17 17 0 0 1 9 63A19 19 0 0 1 30 33A23 23 0 0 1 72 30A19 19 0 0 1 92 62A17 17 0 0 1 82 97Z'/></svg>");
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
+.mask-flower {
+  --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path transform='translate(50 50) scale(1.06) translate(-50 -50)' d='M50 14A14.1 14.1 0 0 1 75.5 24.5A14.1 14.1 0 0 1 86 50A14.1 14.1 0 0 1 75.5 75.5A14.1 14.1 0 0 1 50 86A14.1 14.1 0 0 1 24.5 75.5A14.1 14.1 0 0 1 14 50A14.1 14.1 0 0 1 24.5 24.5A14.1 14.1 0 0 1 50 14Z'/></svg>");
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
+.mask-sun {
+  --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M50 10A9.1 9.1 0 0 1 67.4 14A9.1 9.1 0 0 1 81.3 25.1A9.1 9.1 0 0 1 89 41.1A9.1 9.1 0 0 1 89 58.9A9.1 9.1 0 0 1 81.3 74.9A9.1 9.1 0 0 1 67.4 86A9.1 9.1 0 0 1 50 90A9.1 9.1 0 0 1 32.6 86A9.1 9.1 0 0 1 18.7 74.9A9.1 9.1 0 0 1 11 58.9A9.1 9.1 0 0 1 11 41.1A9.1 9.1 0 0 1 18.7 25.1A9.1 9.1 0 0 1 32.6 14A9.1 9.1 0 0 1 50 10Z' transform='translate(50 50) scale(1.2) translate(-50 -50)'/></svg>");
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
+.mask-wavy {
+  --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M2.5 2.5Q7.3 0 12 2.5T21.5 2.5T31 2.5T40.5 2.5T50 2.5T59.5 2.5T69 2.5T78.5 2.5T88 2.5T97.5 2.5Q100 7.3 97.5 12T97.5 21.5T97.5 31T97.5 40.5T97.5 50T97.5 59.5T97.5 69T97.5 78.5T97.5 88T97.5 97.5Q92.8 100 88 97.5T78.5 97.5T69 97.5T59.5 97.5T50 97.5T40.5 97.5T31 97.5T21.5 97.5T12 97.5T2.5 97.5Q0 92.8 2.5 88T2.5 78.5T2.5 69T2.5 59.5T2.5 50T2.5 40.5T2.5 31T2.5 21.5T2.5 12T2.5 2.5Z'/></svg>");
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
+.mask-blob-photo {
+  --m: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M52 2C74 1 96 12 98 38C100 62 93 86 70 96C48 101 22 99 9 82C-2 66 1 40 10 24C19 9 33 3 52 2Z'/></svg>");
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
 
 .dots-bg {
   background-image: radial-gradient(rgb(255 255 255 / 0.75) 2px, transparent 2.5px);

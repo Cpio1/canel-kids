@@ -5,6 +5,7 @@ import { MessageCircleHeart, Sparkles as SparkIcon } from "lucide-react";
 import { Cloud, DriftingClouds } from "../decor/Cloud";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { CandyButton } from "../ui/CandyButton";
@@ -33,6 +34,14 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-lilac/25 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -right-10 bottom-10 h-80 w-80 rounded-full bg-mint/30 blur-3xl" />
       <DriftingClouds count={3} top={["14%", "34%", "6%"]} />
+      <Shapes
+        items={[
+          { kind: "flower", color: "#FFC4D9", x: "-1.5rem", bottom: "14%", size: 96, rotate: 12, opacity: 0.45, desktopOnly: true },
+          { kind: "squiggle", color: "#BDA2F5", x: "38%", y: "calc(var(--header-h) + 1.2rem)", size: 90, opacity: 0.5, desktopOnly: true },
+          { kind: "dots", color: "#FFD3B6", right: "2%", bottom: "12%", size: 70, opacity: 0.7 },
+          { kind: "heart", color: "#FF91B8", x: "46%", bottom: "16%", size: 34, rotate: -14, opacity: 0.45, desktopOnly: true },
+        ]}
+      />
       <Sparkles
         items={[
           { x: "6%", y: "20%", s: 18, c: "#FF91B8" },
@@ -133,6 +142,9 @@ export function Hero() {
           className="relative mx-auto aspect-[1/0.92] w-full max-w-[min(100%,44svh)] sm:max-w-[min(100%,52svh)] lg:max-w-[min(100%,calc(100dvh-var(--header-h)-6rem))]"
           aria-hidden
         >
+          {/* Scalloped sun-disc backdrop + dotted orbit */}
+          <div className="mask-sun absolute inset-[-3%_-1%_8%_-1%] bg-gradient-to-br from-[#FFEFB0] via-[#FFF6F0] to-[#FFD0E2] opacity-80" />
+          <div className="absolute inset-[3%_5%_14%_5%] rounded-[50%] border-[3px] border-dashed border-white/90" />
           {/* Hill */}
           <div className="absolute inset-x-[2%] bottom-[2%] h-[30%] rounded-[50%_50%_44%_56%/70%_70%_30%_30%] bg-gradient-to-b from-mint to-[#8fdcc0]" />
           <div className="absolute bottom-[1%] left-[30%] h-[16%] w-[66%] rounded-[50%] bg-[#93dfc3]" />

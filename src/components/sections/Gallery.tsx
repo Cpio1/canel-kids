@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
 import { Reveal } from "../decor/Reveal";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { SectionTitle } from "../ui/SectionTitle";
@@ -14,6 +15,8 @@ import { asset } from "@/lib/asset";
 import type { GalleryItem } from "@/lib/gallery";
 
 const SWIPE = 60;
+/** Thumbnails alternate between playful shapes. */
+const THUMB_SHAPES = ["rounded-[50%]", "shape-drop", "mask-flower", "shape-arch", "blob-2", "mask-cloud"];
 
 function Media({ item, full, alt }: { item: GalleryItem; full?: boolean; alt: string }) {
   if (item.type === "video") {
@@ -30,16 +33,21 @@ function Media({ item, full, alt }: { item: GalleryItem; full?: boolean; alt: st
       </>
     );
   }
+  if (full) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={asset(item.src)} alt={alt} decoding="async" draggable={false} className="max-h-full max-w-full rounded-2xl object-contain" />
+    );
+  }
+  // Slide: the whole photo is visible (object-contain, nothing cropped — no cut-off faces);
+  // a blurred copy fills the empty space behind it.
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={asset(item.src)}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-      className={full ? "max-h-full max-w-full rounded-2xl object-contain" : "h-full w-full object-cover"}
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(item.src)} alt="" aria-hidden loading="lazy" decoding="async" draggable={false} className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(item.src)} alt={alt} loading="lazy" decoding="async" draggable={false} className="relative h-full w-full object-contain" />
+    </>
   );
 }
 
@@ -127,8 +135,8 @@ function Placeholder() {
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center gap-[clamp(0.5rem,2vh,1.2rem)] overflow-hidden bg-gradient-to-br from-white via-pink-soft to-lilac-soft px-6 text-center">
       <div aria-hidden className="dots-bg absolute inset-0 opacity-70" />
-      <Float className="absolute left-[4%] top-[8%] w-[clamp(60px,12%,130px)]" duration={7} distance={10}>
-        <Illo name="star-2" className="w-full" />
+      <Float kind="twinkle" className="absolute left-[6%] top-[10%] w-[clamp(36px,7%,72px)]" duration={4}>
+        <Illo name="star" className="w-full" />
       </Float>
       <Float kind="sway" className="absolute bottom-[4%] right-[3%] hidden w-[clamp(70px,14%,150px)] sm:block" duration={8}>
         <Illo name="giraffe" className="w-full" />
@@ -184,6 +192,13 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
           { x: "90%", y: "86%", s: 14, c: "#4FBF97" },
         ]}
       />
+      <Shapes
+        items={[
+          { kind: "heart", color: "#FF91B8", x: "44%", y: "6%", size: 36, rotate: 10, opacity: 0.4, desktopOnly: true },
+          { kind: "arc", color: "#BDA2F5", right: "4%", bottom: "4%", size: 110, opacity: 0.35 },
+          { kind: "flower", color: "#FFE58F", x: "2%", bottom: "8%", size: 56, rotate: -8, opacity: 0.55, desktopOnly: true },
+        ]}
+      />
       <Float kind="sway" className="absolute left-[1.5%] top-[42%] hidden w-[clamp(60px,5vw,90px)] xl:block" duration={8}>
         <Illo name="balloons-2" className="w-full" />
       </Float>
@@ -204,12 +219,13 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         </div>
 
         <Reveal delay={0.1} className="mt-[clamp(1rem,3vh,2rem)]">
-          {/* Candy frame with fixed responsive viewport */}
-          <div className="relative rounded-[2.4rem] bg-gradient-to-br from-pink via-[#D79AE8] to-lilac p-[clamp(8px,1vw,14px)] shadow-candy sm:rounded-[3rem]">
-            <div aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[2.1rem] border-[3px] border-dashed border-white/70 sm:rounded-[2.7rem]" />
+          {/* Candy frame: wavy (scalloped) outer edge + organic asymmetric viewport */}
+          <div className="relative" style={{ filter: "drop-shadow(0 8px 0 rgba(73,54,93,0.12)) drop-shadow(0 18px 22px rgba(73,54,93,0.22))" }}>
+          <div className="mask-wavy relative bg-gradient-to-br from-pink via-[#D79AE8] to-lilac p-[clamp(14px,1.8vw,24px)]">
+            <div aria-hidden className="pointer-events-none absolute inset-[clamp(9px,1.1vw,15px)] rounded-[2.2rem_3.6rem_2.4rem_4rem/3rem_2.2rem_3.8rem_2.4rem] border-[3px] border-dashed border-white/70" />
             <div
-              className="relative mx-auto w-full overflow-hidden rounded-[1.8rem] bg-white sm:rounded-[2.3rem]"
-              style={{ height: "clamp(240px, calc(100svh - var(--header-h) - 17rem), 600px)" }}
+              className="relative mx-auto w-full overflow-hidden rounded-[1.8rem_3.2rem_2rem_3.6rem/2.6rem_1.8rem_3.4rem_2rem] bg-white"
+              style={{ height: n > 1 ? "clamp(240px, calc(100svh - var(--header-h) - 24rem), 560px)" : "clamp(240px, calc(100svh - var(--header-h) - 18.5rem), 600px)" }}
             >
               {n === 0 ? (
                 <Placeholder />
@@ -253,10 +269,11 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               )}
             </div>
           </div>
+          </div>
 
           {/* Thumbnails — single fixed-height row, scrolls horizontally */}
           {n > 1 && (
-            <div ref={thumbsRef} className="no-scrollbar mt-4 flex h-[clamp(52px,8vh,76px)] gap-2.5 overflow-x-auto px-1 py-1">
+            <div ref={thumbsRef} className="no-scrollbar mt-4 flex h-[clamp(64px,9.5vh,92px)] gap-3 overflow-x-auto px-1 pb-3 pt-1">
               {items.map((it, i) => (
                 <button
                   key={it.src}
@@ -264,8 +281,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   onClick={() => goTo(i)}
                   aria-label={`${it.type === "video" ? t.gallery.video : t.gallery.photo} ${i + 1}`}
                   aria-current={i === index}
-                  className={`relative aspect-[4/3] h-full shrink-0 overflow-hidden rounded-2xl transition-all ${i === index ? "ring-4 ring-pink" : "opacity-60 hover:opacity-100"}`}
+                  className={`relative aspect-[4/3] h-full shrink-0 transition-all ${i === index ? "scale-105" : "opacity-60 hover:opacity-100"}`}
                 >
+                  <span className={`absolute inset-0 overflow-hidden ${THUMB_SHAPES[i % THUMB_SHAPES.length]}`}>
                   {it.type === "video" ? (
                     <span className="grid h-full w-full place-items-center bg-lilac text-white">
                       <Play className="h-5 w-5" fill="currentColor" />
@@ -274,6 +292,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={asset(it.src)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   )}
+                  </span>
+                  {i === index && <span aria-hidden className="absolute -bottom-2.5 left-1/2 h-2 w-5 -translate-x-1/2 rounded-full bg-pink-deep" />}
                 </button>
               ))}
             </div>

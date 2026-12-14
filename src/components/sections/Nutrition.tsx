@@ -5,6 +5,7 @@ import { Apple, Croissant, Soup, Sunrise } from "lucide-react";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
 import { Reveal } from "../decor/Reveal";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { SectionTitle } from "../ui/SectionTitle";
@@ -13,10 +14,10 @@ import { IMG, type ImgKey } from "@/data/images";
 import { asset } from "@/lib/asset";
 
 const MEALS: { img: ImgKey; Icon: typeof Sunrise; color: string; blob: string; rot: number; offset: string }[] = [
-  { img: "food/breakfast", Icon: Sunrise, color: "#FF9F68", blob: "blob-1", rot: -4, offset: "lg:translate-y-0" },
-  { img: "food/second-breakfast", Icon: Apple, color: "#4FBF97", blob: "blob-3", rot: 3, offset: "lg:translate-y-6" },
-  { img: "food/lunch", Icon: Soup, color: "#8F6EE0", blob: "blob-2", rot: 2, offset: "lg:translate-y-3" },
-  { img: "food/snack", Icon: Croissant, color: "#F0699C", blob: "blob-4", rot: -3, offset: "lg:translate-y-10" },
+  { img: "food/breakfast", Icon: Sunrise, color: "#FF9F68", blob: "rounded-[50%]", rot: -4, offset: "lg:translate-y-0" },
+  { img: "food/second-breakfast", Icon: Apple, color: "#4FBF97", blob: "mask-flower", rot: 3, offset: "lg:translate-y-6" },
+  { img: "food/lunch", Icon: Soup, color: "#8F6EE0", blob: "mask-cloud", rot: 2, offset: "lg:translate-y-3" },
+  { img: "food/snack", Icon: Croissant, color: "#F0699C", blob: "shape-drop", rot: -3, offset: "lg:translate-y-10" },
 ];
 
 export function Nutrition() {
@@ -25,6 +26,13 @@ export function Nutrition() {
     <section id="food" className="screen relative flex items-center overflow-hidden bg-peach-soft py-[clamp(3rem,7vh,5rem)]">
       <div aria-hidden className="pointer-events-none absolute -right-20 top-10 h-96 w-96 rounded-full bg-sun/40 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-16 bottom-0 h-80 w-80 rounded-full bg-mint/40 blur-3xl" />
+      <Shapes
+        items={[
+          { kind: "drop", color: "#A8E6CF", x: "34%", y: "8%", size: 34, rotate: -20, opacity: 0.6, desktopOnly: true },
+          { kind: "dots", color: "#FFB27D", x: "2%", bottom: "10%", size: 64, opacity: 0.45 },
+          { kind: "flower", color: "#FFC4D9", x: "52%", bottom: "4%", size: 54, rotate: 10, opacity: 0.5, desktopOnly: true },
+        ]}
+      />
       <Sparkles
         items={[
           { x: "4%", y: "12%", s: 16, c: "#4FBF97" },
@@ -76,20 +84,27 @@ export function Nutrition() {
                   whileHover={{ rotate: 0, scale: 1.04 }}
                   className={`relative ${m.offset}`}
                 >
+                  {/* Organic "plate": each meal photo has its own shape (oval plate, flower, cloud, drop).
+                      Masks clip box-shadow, so the shadow is a drop-shadow filter on the wrapper. */}
                   <div
-                    className={`${m.blob} relative mx-auto aspect-[1.25/1] w-full max-w-[min(100%,calc((100dvh-var(--header-h)-10rem)*0.6))] overflow-hidden border-[clamp(5px,0.7vw,9px)] border-white bg-white`}
-                    style={{ boxShadow: `0 8px 0 0 ${m.color}55, 0 20px 30px -16px rgba(73,54,93,0.4)` }}
+                    className="relative mx-auto aspect-[1.25/1] w-full max-w-[min(100%,calc((100dvh-var(--header-h)-10rem)*0.6))]"
+                    style={{ filter: `drop-shadow(0 6px 0 ${m.color}66) drop-shadow(0 14px 14px rgba(73,54,93,0.22))` }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={asset(img.src)}
-                      width={img.w}
-                      height={img.h}
-                      alt={t.food.meals[i]}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
-                    />
+                    <div className={`${m.blob} h-full w-full bg-white p-[clamp(5px,0.7vw,9px)]`}>
+                      <div className={`${m.blob} relative h-full w-full overflow-hidden`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={asset(img.src)}
+                          width={img.w}
+                          height={img.h}
+                          alt={t.food.meals[i]}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
+                        />
+                        {i === 0 && <span aria-hidden className="pointer-events-none absolute inset-[6%] rounded-[50%] border-2 border-dashed border-white/80" />}
+                      </div>
+                    </div>
                   </div>
                   <span
                     className="pill-wobbly absolute -bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap bg-white px-3 py-1.5 text-[clamp(0.78rem,0.7rem+0.35vw,1rem)] font-extrabold text-plum"

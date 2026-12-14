@@ -6,16 +6,17 @@ import { Cloud } from "../decor/Cloud";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
 import { Reveal } from "../decor/Reveal";
+import { Shapes } from "../decor/Shapes";
 import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { SectionTitle } from "../ui/SectionTitle";
 import { useLang } from "@/i18n/LanguageProvider";
 
 const DIRS = [
-  { Icon: HeartHandshake, bg: "#FFE6F0", ring: "#FF91B8", icon: "#F0699C", blob: "blob-1", shift: "lg:translate-y-0", rot: -3 },
-  { Icon: Puzzle, bg: "#FFF7D9", ring: "#FFE58F", icon: "#E8AE10", blob: "blob-3", shift: "lg:translate-y-8", rot: 2 },
+  { Icon: HeartHandshake, bg: "#FFE6F0", ring: "#FF91B8", icon: "#F0699C", blob: "shape-drop", shift: "lg:translate-y-0", rot: -3 },
+  { Icon: Puzzle, bg: "#FFF7D9", ring: "#FFE58F", icon: "#E8AE10", blob: "shape-arch", shift: "lg:translate-y-8", rot: 2 },
   { Icon: Palette, bg: "#EFE8FD", ring: "#BDA2F5", icon: "#8F6EE0", blob: "blob-2", shift: "lg:-translate-y-2", rot: 3 },
-  { Icon: UsersRound, bg: "#FFF0E6", ring: "#FFD3B6", icon: "#FF8A4C", blob: "blob-4", shift: "lg:translate-y-6", rot: -2 },
+  { Icon: UsersRound, bg: "#FFF0E6", ring: "#FFD3B6", icon: "#FF8A4C", blob: "shape-egg", shift: "lg:translate-y-6", rot: -2 },
 ];
 
 export function About() {
@@ -30,6 +31,13 @@ export function About() {
           { x: "6%", y: "88%", s: 14, c: "#FFD447" },
         ]}
       />
+      <Shapes
+        items={[
+          { kind: "halfsun", color: "#FFE58F", x: "3%", y: "7%", size: 92, opacity: 0.6, desktopOnly: true },
+          { kind: "drop", color: "#BDA2F5", right: "3%", bottom: "16%", size: 40, rotate: 18, opacity: 0.35 },
+          { kind: "ring", color: "#4FBF97", x: "40%", bottom: "6%", size: 80, opacity: 0.35, desktopOnly: true },
+        ]}
+      />
       <Float className="absolute right-[4%] top-[6%] hidden w-[120px] opacity-90 md:block" duration={9}>
         <Cloud className="w-full" />
       </Float>
@@ -37,7 +45,9 @@ export function About() {
       <div className="relative z-20 mx-auto grid w-full max-w-[1320px] items-center gap-[clamp(1.5rem,4vw,4rem)] px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         {/* Illustration: fairy house on a cloud island */}
         <Reveal scale={0.9} className="relative order-2 mx-auto aspect-square w-full max-w-[min(88vw,34svh)] sm:max-w-[min(70vw,44svh)] lg:order-1 lg:max-w-[min(100%,calc(100dvh-var(--header-h)-9rem))]">
-          <div aria-hidden className="blob-2 absolute inset-[6%] bg-gradient-to-br from-white via-pink-soft to-lilac-soft shadow-[inset_0_-14px_0_rgba(189,162,245,0.25)]" />
+          <div aria-hidden className="absolute inset-[4%_1%_5%_1%] drop-shadow-[0_14px_18px_rgba(143,110,224,0.18)]">
+            <div className="mask-cloud h-full w-full bg-gradient-to-br from-white via-pink-soft to-lilac-soft" />
+          </div>
           <div aria-hidden className="blob-1 absolute inset-[13%] border-4 border-dashed border-white/80" />
           <Float className="absolute left-[-4%] top-[6%] w-[34%]" duration={10} distance={8}>
             <Cloud className="w-full" />
