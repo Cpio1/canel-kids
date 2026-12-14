@@ -139,9 +139,7 @@ export function Hero() {
           {/* Rainbow & sun */}
           <Illo name="rainbow" priority className="absolute left-[6%] top-[2%] w-[86%] opacity-95" />
           <Float className="absolute right-[0%] top-[-2%] w-[19%]" duration={9} distance={8}>
-            <div className="anim-spin-slow">
-              <Illo name="sun" priority className="w-full" />
-            </div>
+            <Illo name="sun" priority className="w-full" />
           </Float>
           {/* Trees */}
           <Float kind="sway" className="absolute bottom-[18%] left-[0%] w-[22%]" duration={8}>
@@ -162,9 +160,6 @@ export function Hero() {
             <Illo name="lollipop-2" priority className="w-full" />
           </Float>
           {/* Characters */}
-          <div className="absolute bottom-[0%] left-[-2%] w-[38%]">
-            <Illo name="kids-walking" priority className="w-full" />
-          </div>
           <div className="absolute bottom-[1%] right-[2%] w-[17%]">
             <Illo name="bunny" priority className="w-full" />
           </div>

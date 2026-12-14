@@ -116,7 +116,7 @@ export function Contacts() {
         <div className="mt-[clamp(1rem,3vh,2rem)] grid gap-[clamp(1rem,2.5vw,2.5rem)] lg:grid-cols-[1fr_1.05fr]">
           <Reveal className="relative">
             <div className="relative rounded-[2.6rem_2rem_2.8rem_2.2rem] bg-white p-[clamp(1.1rem,2.4vw,2rem)] shadow-candy">
-              <Illo name="kids-stick" className="absolute hidden sm:block -top-[clamp(2.2rem,4vw,3.4rem)] right-4 w-[clamp(120px,14vw,190px)]" />
+              <Illo name="kids-stick" className="absolute bottom-[calc(100%-0.75rem)] right-4 hidden h-[clamp(3rem,5vw,4.25rem)] w-auto sm:block" />
               <p className="pill-wobbly inline-block bg-pink-soft px-4 py-2 font-display text-[clamp(1rem,0.9rem+0.5vw,1.3rem)] font-bold text-plum">{t.contacts.orgName}</p>
               <ul className="mt-[clamp(1rem,2.4vh,1.5rem)] space-y-[clamp(0.7rem,1.8vh,1.1rem)]">
                 <Row icon={<MapPin className="h-5 w-5" />} color="#FF91B8" label={t.contacts.addressLabel}>
