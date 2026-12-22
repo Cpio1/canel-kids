@@ -1,8 +1,2 @@
-/**
- * Link to the documents (Google Drive folder, PDF, etc.).
- * Leave empty ("") until the real link is available —
- * the site will show "the link will be added soon".
- *
- * Example: export const DOCUMENTS_URL = "https://drive.google.com/drive/folders/XXXX";
- */
-export const DOCUMENTS_URL: string = "";
+/** Link to the documents (public Google Drive folder). Opens in a new tab. */
+export const DOCUMENTS_URL = "https://drive.google.com/drive/folders/1CrCO2eWBZ_BjSxUbpG2w7GwtvvvaPYGe?usp=sharing";

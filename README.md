@@ -16,7 +16,7 @@ npm run typecheck
 | Что | Файл |
 |---|---|
 | Телефон, WhatsApp, Instagram, режим работы, ссылка 2GIS, адрес сайта | `src/config/site.ts` |
-| **Ссылка на документы** (пока пустая → показывается «скоро появится») | `src/config/documents.ts` |
+| **Ссылка на документы** (папка Google Drive) | `src/config/documents.ts` |
 | Все тексты KZ / RU | `src/i18n/translations.ts` |
 | Иллюстрации | `public/images/` (список размеров — `src/data/images.ts`) |
 

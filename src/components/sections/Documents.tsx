@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useAnimationControls } from "framer-motion";
-import { FileText, Info } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Cloud } from "../decor/Cloud";
 import { Float } from "../decor/Float";
 import { Illo } from "../decor/Illo";
@@ -16,8 +15,6 @@ import { useLang } from "@/i18n/LanguageProvider";
 
 export function Documents() {
   const { t } = useLang();
-  const hasLink = DOCUMENTS_URL.trim().length > 0;
-  const bubble = useAnimationControls();
 
   return (
     <section id="docs" className="screen relative flex items-center overflow-hidden bg-sun-soft py-[clamp(3rem,7vh,5rem)]">
@@ -48,34 +45,9 @@ export function Documents() {
             <p className="mt-[clamp(1rem,2.6vh,1.6rem)] max-w-[30rem] text-[clamp(1rem,0.92rem+0.35vw,1.2rem)] font-semibold leading-relaxed text-plum-soft">{t.docs.text}</p>
           </Reveal>
           <Reveal delay={0.18} className="mt-[clamp(1.2rem,3vh,2rem)]">
-            {hasLink ? (
-              <CandyButton href={DOCUMENTS_URL} external tone="lilac" size="lg" stripes icon={<FileText className="h-5 w-5" />}>
-                {t.docs.button}
-              </CandyButton>
-            ) : (
-              <div className="flex flex-col items-start gap-4">
-                <button
-                  type="button"
-                  aria-disabled="true"
-                  aria-describedby="docs-soon"
-                  onClick={() => bubble.start({ rotate: [0, -3, 3, -2, 0], scale: [1, 1.05, 1], transition: { duration: 0.5 } })}
-                  className="relative inline-flex min-h-13 cursor-not-allowed items-center gap-2.5 overflow-hidden rounded-full bg-lilac-deep/55 px-6 text-base font-extrabold text-white shadow-[0_6px_0_0_rgba(111,80,192,0.4)] lg:min-h-14 lg:px-7 lg:text-lg"
-                >
-                  <span aria-hidden className="candy-stripes absolute inset-0 opacity-50" />
-                  <FileText className="relative h-5 w-5" />
-                  <span className="relative">{t.docs.button}</span>
-                </button>
-                <motion.p
-                  id="docs-soon"
-                  animate={bubble}
-                  role="status"
-                  className="relative inline-flex items-center gap-2 rounded-[1.4rem_1.4rem_1.4rem_0.4rem] bg-white px-4 py-3 text-[0.95rem] font-bold text-plum shadow-[0_5px_0_0_#FFE58F]"
-                >
-                  <Info className="h-5 w-5 shrink-0 text-[#E8AE10]" />
-                  {t.docs.soon}
-                </motion.p>
-              </div>
-            )}
+            <CandyButton href={DOCUMENTS_URL} external tone="lilac" size="lg" stripes icon={<FileText className="h-5 w-5" />}>
+              {t.docs.button}
+            </CandyButton>
           </Reveal>
         </div>
 
