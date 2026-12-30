@@ -24,8 +24,8 @@ export function Nutrition() {
   const { t } = useLang();
   return (
     <section id="food" className="screen relative flex items-center overflow-hidden bg-peach-soft py-[clamp(3rem,7vh,5rem)]">
-      <div aria-hidden className="pointer-events-none absolute -right-20 top-10 h-96 w-96 rounded-full bg-sun/40 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -left-16 bottom-0 h-80 w-80 rounded-full bg-mint/40 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-20 top-10 h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,rgb(255_229_143/0.5),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute -left-16 bottom-0 h-[26rem] w-[26rem] bg-[radial-gradient(closest-side,rgb(168_230_207/0.5),transparent)]" />
       <Shapes
         items={[
           { kind: "drop", color: "#A8E6CF", x: "34%", y: "8%", size: 34, rotate: -20, opacity: 0.6, desktopOnly: true },

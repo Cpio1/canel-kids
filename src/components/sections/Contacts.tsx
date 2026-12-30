@@ -40,9 +40,9 @@ function StoryMap() {
       className="group relative block h-full min-h-[clamp(300px,44svh,360px)] lg:min-h-0"
       style={{ filter: "drop-shadow(0 8px 0 rgba(73,54,93,0.1)) drop-shadow(0 16px 20px rgba(73,54,93,0.2))" }}
     >
-      {/* Wavy "stamp" frame around the illustrated map */}
-      <span aria-hidden className="mask-wavy absolute inset-0 bg-white" />
-      <span className="mask-blob-photo absolute inset-[clamp(10px,1.4vw,16px)] overflow-hidden bg-[#DDF5EA]">
+      {/* Scalloped "biscuit" frame around the illustrated map */}
+      <span aria-hidden className="mask-scallop absolute inset-0 bg-white" />
+      <span className="mask-blob-photo absolute inset-[clamp(16px,2vw,26px)] overflow-hidden bg-[#DDF5EA]">
       <svg aria-hidden viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         <rect width="600" height="460" fill="#DDF5EA" />
         <path d="M-20 360 C 120 300, 200 420, 340 350 S 560 280, 640 330" stroke="#BFE6F7" strokeWidth="46" fill="none" strokeLinecap="round" />
@@ -58,17 +58,22 @@ function StoryMap() {
           [210, 230, "#FFD3B6"],
           [300, 420, "#BDF0DC"],
         ].map(([x, y, c], i) => (
-          <rect key={i} x={x as number} y={y as number} width="54" height="40" rx="14" fill={c as string} />
+          <path
+            key={i}
+            transform={`translate(${x} ${y}) rotate(${i * 25 - 40} 27 20)`}
+            d="M6 8C16-4 40-3 50 8s6 30-10 35S8 44 2 32 0 15 6 8z"
+            fill={c as string}
+          />
         ))}
       </svg>
 
-      <Float kind="sway" className="absolute left-[14%] top-[14%] w-[12%]" duration={8}>
+      <Float kind="sway" className="absolute left-[17%] top-[15%] w-[11%]" duration={8}>
         <Illo name="tree" className="w-full" />
       </Float>
       <Float kind="sway" className="absolute bottom-[10%] right-[11%] w-[10%]" duration={9} delay={1}>
         <Illo name="tree-2" className="w-full" />
       </Float>
-      <Float kind="sway" className="absolute right-[11%] top-[10%] w-[13%]" duration={7}>
+      <Float kind="sway" className="absolute right-[16%] top-[15%] w-[12%]" duration={7}>
         <Illo name="elephant-blue" className="w-full" />
       </Float>
 

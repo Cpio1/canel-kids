@@ -8,6 +8,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Groups } from "@/components/sections/Groups";
 import { Hero } from "@/components/sections/Hero";
 import { Nutrition } from "@/components/sections/Nutrition";
+import { ParentsSection } from "@/components/sections/ParentsSection";
 import { getGalleryItems } from "@/lib/gallery";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Groups />
         <Nutrition />
         <Gallery items={gallery} />
+        <ParentsSection />
         <Documents />
         <Contacts />
       </main>

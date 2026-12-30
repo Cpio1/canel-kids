@@ -12,10 +12,11 @@ function Star({ color }: { color: string }) {
 export function Sparkles({ items, className = "" }: { items: Spark[]; className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
+      {/* On phones only stars near the top / bottom edge stay, so they never sit on text */}
       {items.map((p, i) => (
         <div
           key={i}
-          className="anim-twinkle absolute"
+          className={`anim-twinkle absolute ${parseFloat(p.y) > 8 && parseFloat(p.y) < 84 ? "hidden sm:block" : ""}`}
           style={{ left: p.x, top: p.y, width: p.s, height: p.s, ["--delay" as string]: `${p.d ?? i * 0.45}s` }}
         >
           <Star color={p.c} />

@@ -14,6 +14,7 @@ const NAV_COLORS: Record<NavId, string> = {
   groups: "#9F7EEA",
   food: "#FF9F68",
   gallery: "#FF7EAC",
+  parents: "#8F6EE0",
   docs: "#E8AE10",
   contacts: "#4FBF97",
 };
@@ -109,7 +110,7 @@ export function Header() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className="group relative block rounded-full px-3 py-2 text-[0.95rem] font-bold text-plum transition-colors hover:text-plum xl:px-3.5"
+                    className="group relative block whitespace-nowrap rounded-full px-2 py-2 text-[0.88rem] font-bold text-plum transition-colors hover:text-plum xl:px-3.5 xl:text-[0.95rem]"
                   >
                     <span
                       className={`absolute inset-0 -z-10 scale-75 rounded-full opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 ${active === id ? "scale-100 opacity-100" : ""}`}
@@ -132,10 +133,11 @@ export function Header() {
               href={SITE.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-10 items-center gap-2 rounded-full bg-whatsapp px-4 text-sm font-extrabold text-white shadow-[0_4px_0_0_#159a49] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 md:inline-flex"
+              aria-label={t.header.whatsapp}
+              className="hidden min-h-10 items-center gap-2 rounded-full bg-whatsapp px-4 text-sm font-extrabold text-white shadow-[0_4px_0_0_#159a49] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 md:inline-flex lg:px-2.5 xl:px-4"
             >
               <WhatsAppIcon className="h-5 w-5" />
-              {t.header.whatsapp}
+              <span className="lg:hidden xl:inline">{t.header.whatsapp}</span>
             </a>
 
             {/* Burger */}

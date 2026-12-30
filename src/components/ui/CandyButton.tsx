@@ -34,7 +34,7 @@ export function CandyButton({ tone = "pink", icon, size = "md", external, stripe
     >
       {stripes && <span aria-hidden className="candy-stripes absolute inset-0 opacity-60" />}
       {icon && <span className="relative shrink-0 transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-110">{icon}</span>}
-      <span className="relative">{children}</span>
+      <span className="relative text-center leading-tight">{children}</span>
     </a>
   );
 }

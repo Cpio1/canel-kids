@@ -11,6 +11,7 @@ import { Sparkles } from "../decor/Sparkles";
 import { Wave } from "../decor/Wave";
 import { SectionTitle } from "../ui/SectionTitle";
 import { useLang } from "@/i18n/LanguageProvider";
+import type { ImgKey } from "@/data/images";
 import { asset } from "@/lib/asset";
 import type { GalleryItem } from "@/lib/gallery";
 
@@ -130,21 +131,32 @@ function Lightbox({ items, index, onClose, onIndex }: { items: GalleryItem[]; in
   );
 }
 
+/** Empty "photo frames" of different shapes shown until real photos are added. */
+const FRAMES: { img: ImgKey; shape: string; bg: string; edge: string; size: string; rot: number; pic: string }[] = [
+  { img: "giraffe", shape: "shape-egg", bg: "#FFF0C2", edge: "#FFE58F", size: "w-[24%]", rot: -7, pic: "h-[80%]" },
+  { img: "toys", shape: "mask-cloud", bg: "#FFE0EC", edge: "#FF91B8", size: "w-[42%]", rot: 1, pic: "mt-[14%] w-[66%]" },
+  { img: "lollipops", shape: "mask-flower", bg: "#D9F5E9", edge: "#A8E6CF", size: "w-[27%]", rot: 7, pic: "w-[50%]" },
+];
+
 function Placeholder() {
   const { t } = useLang();
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center gap-[clamp(0.5rem,2vh,1.2rem)] overflow-hidden bg-gradient-to-br from-white via-pink-soft to-lilac-soft px-6 text-center">
+    <div className="relative flex h-full w-full flex-col items-center justify-center gap-[clamp(0.75rem,2.6vh,1.6rem)] overflow-hidden bg-gradient-to-br from-white via-pink-soft to-lilac-soft px-4 text-center">
       <div aria-hidden className="dots-bg absolute inset-0 opacity-70" />
-      <Float kind="twinkle" className="absolute left-[6%] top-[10%] w-[clamp(36px,7%,72px)]" duration={4}>
+      <Float kind="twinkle" className="absolute left-[7%] top-[10%] w-[clamp(28px,5%,54px)]" duration={4}>
         <Illo name="star" className="w-full" />
       </Float>
-      <Float kind="sway" className="absolute bottom-[4%] right-[3%] hidden w-[clamp(70px,14%,150px)] sm:block" duration={8}>
-        <Illo name="giraffe" className="w-full" />
-      </Float>
-      <Float kind="sway" className="absolute bottom-[6%] left-[3%] hidden w-[clamp(54px,10%,110px)] sm:block" duration={7} delay={1}>
-        <Illo name="lollipops" className="w-full" />
-      </Float>
-      <Illo name="toys" className="relative w-[clamp(150px,34%,330px)] drop-shadow-[0_10px_12px_rgba(73,54,93,0.15)]" />
+      <div aria-hidden className="relative flex w-full max-w-[min(660px,70svh)] items-center justify-center gap-[2%]">
+        {FRAMES.map((f) => (
+          <div key={f.img} className={f.size} style={{ transform: `rotate(${f.rot}deg)`, filter: `drop-shadow(0 5px 0 ${f.edge}) drop-shadow(0 10px 10px rgba(73,54,93,0.14))` }}>
+            <div className={`${f.shape} aspect-square bg-white p-[5%]`}>
+              <div className={`${f.shape} grid h-full w-full place-items-center overflow-hidden`} style={{ backgroundColor: f.bg }}>
+                <Illo name={f.img} className={`${f.pic} object-contain`} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
       <div className="relative">
         <p className="font-display text-[clamp(1.25rem,1rem+1.3vw,2.1rem)] font-bold text-plum">{t.gallery.placeholder}</p>
         <p className="mt-1 text-[clamp(0.9rem,0.85rem+0.3vw,1.1rem)] font-semibold text-plum-soft">{t.gallery.placeholderSub}</p>
@@ -219,13 +231,13 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         </div>
 
         <Reveal delay={0.1} className="mt-[clamp(1rem,3vh,2rem)]">
-          {/* Candy frame: wavy (scalloped) outer edge + organic asymmetric viewport */}
+          {/* Candy frame: scalloped outer edge + organic asymmetric viewport */}
           <div className="relative" style={{ filter: "drop-shadow(0 8px 0 rgba(73,54,93,0.12)) drop-shadow(0 18px 22px rgba(73,54,93,0.22))" }}>
-          <div className="mask-wavy relative bg-gradient-to-br from-pink via-[#D79AE8] to-lilac p-[clamp(14px,1.8vw,24px)]">
-            <div aria-hidden className="pointer-events-none absolute inset-[clamp(9px,1.1vw,15px)] rounded-[2.2rem_3.6rem_2.4rem_4rem/3rem_2.2rem_3.8rem_2.4rem] border-[3px] border-dashed border-white/70" />
+          <div className="mask-scallop relative bg-gradient-to-br from-pink via-[#D79AE8] to-lilac p-[clamp(20px,2.4vw,34px)]">
+            <div aria-hidden className="pointer-events-none absolute inset-[clamp(12px,1.5vw,22px)] rounded-[2.6rem_4.6rem_2.8rem_5rem/3.6rem_2.6rem_4.6rem_2.8rem] border-[3px] border-dashed border-white/70" />
             <div
-              className="relative mx-auto w-full overflow-hidden rounded-[1.8rem_3.2rem_2rem_3.6rem/2.6rem_1.8rem_3.4rem_2rem] bg-white"
-              style={{ height: n > 1 ? "clamp(240px, calc(100svh - var(--header-h) - 24rem), 560px)" : "clamp(240px, calc(100svh - var(--header-h) - 18.5rem), 600px)" }}
+              className="relative mx-auto w-full overflow-hidden rounded-[2.2rem_4.2rem_2.4rem_4.6rem/3.2rem_2.2rem_4.2rem_2.4rem] bg-white"
+              style={{ height: n > 1 ? "clamp(240px, calc(100svh - var(--header-h) - 25.5rem), 560px)" : "clamp(240px, calc(100svh - var(--header-h) - 20rem), 600px)" }}
             >
               {n === 0 ? (
                 <Placeholder />
@@ -303,7 +315,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 
       <AnimatePresence>{open && n > 0 && <Lightbox items={items} index={index} onClose={() => setOpen(false)} onIndex={setIndex} />}</AnimatePresence>
 
-      <Wave color="#FFF7D9" variant={2} />
+      <Wave color="#EFE8FD" variant={2} />
     </section>
   );
 }

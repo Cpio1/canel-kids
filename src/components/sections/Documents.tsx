@@ -39,7 +39,14 @@ export function Documents() {
 
       <div className="relative z-20 mx-auto grid w-full max-w-[1180px] items-center gap-[clamp(1.5rem,4vw,4rem)] px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8">
         {/* Text */}
-        <div className="order-1 lg:order-2">
+        <div className="relative order-1 lg:order-2 lg:px-[clamp(2.5rem,4.5vw,4.5rem)] lg:py-[clamp(3rem,8vh,5rem)]">
+          <div aria-hidden className="absolute inset-0 hidden lg:block" style={{ filter: "drop-shadow(0 7px 0 rgba(189,162,245,0.45)) drop-shadow(0 16px 18px rgba(73,54,93,0.1))" }}>
+            <div className="mask-blob-photo h-full w-full bg-gradient-to-br from-white to-lilac-soft" />
+          </div>
+          <Float className="absolute -right-3 top-[2%] hidden w-[clamp(54px,5vw,76px)] lg:block" duration={7} distance={9} rotate={8}>
+            <Illo name="butterfly" className="w-full" />
+          </Float>
+          <div className="relative">
           <SectionTitle color="#E8AE10">{t.docs.title}</SectionTitle>
           <Reveal delay={0.1}>
             <p className="mt-[clamp(1rem,2.6vh,1.6rem)] max-w-[30rem] text-[clamp(1rem,0.92rem+0.35vw,1.2rem)] font-semibold leading-relaxed text-plum-soft">{t.docs.text}</p>
@@ -49,6 +56,7 @@ export function Documents() {
               {t.docs.button}
             </CandyButton>
           </Reveal>
+          </div>
         </div>
 
         {/* Illustration: folder, books, clouds */}
