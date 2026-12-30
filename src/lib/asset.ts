@@ -1,6 +1,5 @@
-/** Prefixes a public/ path with the basePath (needed for GitHub Pages project sites). */
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+/** Root-relative URL of a public/ file (the site is served from the domain root). */
 export function asset(path: string): string {
   if (/^https?:\/\//.test(path)) return path;
-  return `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
+  return path.startsWith("/") ? path : `/${path}`;
 }

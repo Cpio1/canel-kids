@@ -37,10 +37,10 @@ npm run typecheck
 ### GitHub Pages
 1. Settings → Pages → Source: **GitHub Actions**.
 2. Пуш в `main` запускает `.github/workflows/deploy.yml`.
-3. Сайт `https://<user>.github.io/<repo>/` — base path подставляется автоматически.
+3. Сайт открывается по адресу https://canelsad.edu.kz (домен задан в Settings → Pages → Custom domain).
 
-Собственный домен на GitHub Pages: добавьте файл `public/CNAME` с доменом (например `sanel.kz`),
-в Settings → Secrets and variables → Actions → Variables создайте `CUSTOM_DOMAIN` = `true` и `SITE_URL` = `https://sanel.kz`.
+Сайт собирается для корня домена, без `basePath`, поэтому по адресу `<user>.github.io/<repo>/` без подключённого домена стили не загрузятся.
+При смене домена обновите `NEXT_PUBLIC_SITE_URL` в `.github/workflows/deploy.yml` и `url` в `src/config/site.ts`.
 
 ## Изображения
 

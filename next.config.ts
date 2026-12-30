@@ -1,16 +1,11 @@
 import type { NextConfig } from "next";
 
 /**
- * Static export for GitHub Pages and Vercel.
- * - Vercel / custom domain: leave NEXT_PUBLIC_BASE_PATH empty.
- * - GitHub Pages project site (user.github.io/repo): NEXT_PUBLIC_BASE_PATH=/repo
+ * Static export, served from the root of https://canelsad.edu.kz
+ * (no basePath / assetPrefix needed).
  */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const nextConfig: NextConfig = {
   output: "export",
-  basePath,
-  assetPrefix: basePath || undefined,
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,

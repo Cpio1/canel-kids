@@ -2,8 +2,8 @@
  * Main kindergarten data. Edit here — all sections read from this file.
  */
 export const SITE = {
-  /** Production URL (used for SEO metadata). Replace when a custom domain is connected. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sanel.kz",
+  /** Production URL (used for SEO metadata). */
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://canelsad.edu.kz",
 
   phone: "+7 707 271 5633",
   phoneHref: "tel:+77072715633",

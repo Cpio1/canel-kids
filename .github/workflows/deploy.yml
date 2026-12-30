@@ -27,10 +27,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          # Project site (user.github.io/<repo>) needs the repo name as base path.
-          # With a custom domain (public/CNAME), create repository variable CUSTOM_DOMAIN = true.
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN != 'true' && format('/{0}', github.event.repository.name) || '' }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_SITE_URL: https://canelsad.edu.kz
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
